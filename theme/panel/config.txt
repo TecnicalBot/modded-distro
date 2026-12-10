@@ -37,22 +37,21 @@
 /plugins/plugin-3 'clock'
 /plugins/plugin-3/digital-format '%_d %b  %R'
 /plugins/plugin-3/digital-layout uint32 3
-/plugins/plugin-3/digital-time-font 'Cantarell 11'
+/plugins/plugin-3/digital-time-font 'Ubuntu 11'
 /plugins/plugin-3/digital-time-format '%_H:%M'
 /plugins/plugin-4 'separator'
 /plugins/plugin-4/expand true
 /plugins/plugin-4/style uint32 0
 /plugins/plugin-5 'notification-plugin'
 /plugins/plugin-7 'appmenu'
-/plugins/plugin-7/plugins/plugin-7/bold-application-name true
-/plugins/plugin-7/plugins/plugin-7/compact-mode true
-/plugins/plugin-7/plugins/plugin-7/expand false
+/plugins/plugin-7/bold-application-name true
+/plugins/plugin-7/compact-mode true
+/plugins/plugin-7/expand false
 /plugins/plugin-8 'pulseaudio'
 /plugins/plugin-8/enable-keyboard-shortcuts true
 /plugins/plugin-8/enable-mpris true
 /plugins/plugin-8/enable-multimedia-keys true
 /plugins/plugin-8/mixer-command 'pavucontrol'
-/plugins/plugin-8/mpris-players ';firefox.instance23960;firefox.instance28809;firefox.instance30781;firefox.instance30978;firefox.instance31735;firefox.instance857;parole'
 /plugins/plugin-8/show-notifications true
 /plugins/plugin-9 'separator'
 /plugins/plugin-9/expand false

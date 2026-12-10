@@ -1,0 +1,19 @@
+#!/bin/sh
+# Stop every TigerVNC server owned by this user and clear its stale locks.
+set -u
+
+VNC_SERVER="$(command -v vncserver || command -v tigervncserver || true)"
+
+if [ -n "$VNC_SERVER" ]; then
+    for display in $("$VNC_SERVER" -list 2>/dev/null | awk '/^:/ {print $1}'); do
+        "$VNC_SERVER" -kill "$display" >/dev/null 2>&1 || true
+    done
+fi
+
+pkill -f Xtigervnc >/dev/null 2>&1 || true
+
+for number in 1 2 3 4; do
+    rm -f "/tmp/.X${number}-lock" "/tmp/.X11-unix/X${number}"
+done
+
+echo "VNC server stopped."

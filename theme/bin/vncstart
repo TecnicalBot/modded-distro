@@ -1,0 +1,51 @@
+#!/bin/sh
+# Start a TigerVNC server on display :1 (port 5901) running XFCE.
+set -eu
+
+DISPLAY_NUM="${1:-1}"
+GEOMETRY="${VNC_GEOMETRY:-1280x720}"
+PASSWORD="${VNC_PASSWORD:-ubuntu}"
+
+# TigerVNC installs the real binaries as tigervncserver/tigervncpasswd and
+# exposes the classic names through update-alternatives. Use whichever exists.
+VNC_SERVER="$(command -v vncserver || command -v tigervncserver || true)"
+[ -n "$VNC_SERVER" ] || {
+    echo "TigerVNC is not installed (vncserver not found)." >&2
+    exit 1
+}
+VNCPASSWD="$(command -v vncpasswd || command -v tigervncpasswd || true)"
+
+export HOME="${HOME:-/home/ubuntu}"
+mkdir -p "$HOME/.vnc"
+
+# TigerVNC asks for a password interactively when no password file exists.
+# Create the documented default on first start so the installer and theme
+# setup can run without a terminal. Users can change it with `vncpasswd`.
+if [ ! -s "$HOME/.vnc/passwd" ]; then
+    [ -n "$VNCPASSWD" ] || {
+        echo "vncpasswd is missing. Install the tigervnc-tools package." >&2
+        exit 1
+    }
+    printf '%s\n' "$PASSWORD" | "$VNCPASSWD" -f > "$HOME/.vnc/passwd"
+    chmod 600 "$HOME/.vnc/passwd"
+fi
+
+if "$VNC_SERVER" -list 2>/dev/null | grep -qE "^:${DISPLAY_NUM}([[:space:]]|$)"; then
+    echo "VNC server is already running on :${DISPLAY_NUM} (port 590${DISPLAY_NUM})."
+    exit 0
+fi
+
+# Remove locks left behind by a killed server. Without this TigerVNC moves to
+# :2, :3, ... while the viewer keeps connecting to 5901 and shows a black screen.
+rm -f "/tmp/.X${DISPLAY_NUM}-lock" "/tmp/.X11-unix/X${DISPLAY_NUM}"
+
+"$VNC_SERVER" ":${DISPLAY_NUM}" \
+    -localhost yes \
+    -geometry "$GEOMETRY" \
+    -depth 24 \
+    -xstartup /usr/bin/startxfce4
+
+echo "VNC server started on :${DISPLAY_NUM} (connect to 127.0.0.1:590${DISPLAY_NUM})."
+if [ "$PASSWORD" = "ubuntu" ]; then
+    echo "VNC password is the default 'ubuntu'. Change it with: vncpasswd"
+fi

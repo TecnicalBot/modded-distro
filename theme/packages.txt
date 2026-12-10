@@ -1,0 +1,25 @@
+# Packages required by the Ubuntu theme.
+appmenu-gtk3-module
+bzip2
+ca-certificates
+curl
+dconf-cli
+dbus-x11
+fonts-ubuntu
+git
+pavucontrol
+plank
+python3-psutil
+sudo
+tigervnc-standalone-server
+tigervnc-tools
+ubuntu-wallpapers
+ubuntu-wallpapers-impish
+ubuntu-wallpapers-jammy
+xfce4-appmenu-plugin
+xfce4-notifyd
+xfce4-panel-profiles
+xfce4-pulseaudio-plugin
+xfonts-base
+yaru-theme-gtk
+yaru-theme-icon
